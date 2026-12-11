@@ -18,3 +18,7 @@ fresh caches, with no lmcode-java on PATH and GITHUB_TOKEN obtained from gh auth
 Each installed version0.1.0, matched released x64 SHA256
 07f431543f9892d79a098ab3deb22c7e167aacf4d84feaf934862b17ee3df14b,
 passed its checks and wrote a valid PNG. Proof: autorun-v010.json and release-v010.json.
+
+## CI policy update (2026-12)
+
+Normal push and pull request runs build only linux-x64, linux-arm64 and windows-x64; macOS runners are scarce on the free plan. macOS x64/arm64 builds and the release job run only on a manual workflow_dispatch from main, so a plain push never publishes. The macOS `brew install coreutils` step was removed (Intel macOS has no bottles, so it built from source and timed out); scripts/build-native.sh now runs without timeout when none exists. Concurrency group is ci-<ref> with cancel-in-progress for non-dispatch runs.

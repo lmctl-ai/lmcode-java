@@ -16,6 +16,6 @@ lmcode-java is the Java 21 SDK and host runtime for lmcode bytecode (DSLB v6): l
 
 - Pinned and vendored content (`*.lock` files, `std/`, `sample-suite/`, `vendor/`, conformance vectors) is canonical elsewhere. Do not hand-edit it; update it through the repo's sync scripts and check the lock afterwards.
 - The bytecode format is DSLB v6 only; older versions are refused on purpose.
-- Do not edit CI workflows (`.github/workflows/`) as a side effect of other work.
+- Do not edit CI workflows (`.github/workflows/`) as a side effect of other work. Releases and macOS builds run only on manual workflow_dispatch from main; never dispatch one without being asked.
 - Never commit secrets, tokens or transcripts. Keep durable-memory Markdown only, one h1 per file, no emoji.
 - Keep changes small and update the matching durable-memory chapter when behavior or status changes.

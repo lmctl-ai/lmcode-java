@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-timeout_cmd() { if [ -x /usr/bin/timeout ]; then /usr/bin/timeout "$@"; elif command -v gtimeout >/dev/null 2>&1; then gtimeout "$@"; else timeout "$@"; fi; }
+timeout_cmd() { if [ -x /usr/bin/timeout ]; then /usr/bin/timeout "$@"; elif command -v gtimeout >/dev/null 2>&1; then gtimeout "$@"; elif command -v timeout >/dev/null 2>&1; then timeout "$@"; else shift; "$@"; fi; }
 case "$(uname -s)" in
   MSYS*|MINGW*|CYGWIN*) timeout_cmd 1800 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-native.ps1; exit $?;;
 esac
