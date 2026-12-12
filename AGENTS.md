@@ -2,6 +2,14 @@
 
 lmcode-java is the Java 21 SDK and host runtime for lmcode bytecode (DSLB v6): loader, verifier, VM and typed host registry, usable on a JVM or as a GraalVM native executable. Maven project (`pom.xml`), sources in `src/`.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmcode-java
+depends_on: lmctl-ai/lmcode, lmctl-ai/lmcode-cpp
+# 10 dependents declare depends_on themselves (not listed)
+```
+
 ## Start here
 
 - Read [durable-memory/index.md](durable-memory/index.md) first; it is the durable project memory (purpose, decisions, build/test, gotchas, status).
